@@ -31,8 +31,22 @@ const About = () => {
   return (
     <main className="pt-20">
       {/* Header */}
-      <section className="hero-gradient py-12 md:py-20">
-        <div className="container-custom text-center">
+      <section className="relative hero-gradient-animated py-12 md:py-20 overflow-hidden">
+        {/* Floating food items */}
+        <div className="floating-food-item top-[10%] left-[10%] w-24 h-24">
+          <img src="/src/images/chicken dish.jpeg" alt="" />
+        </div>
+        <div className="floating-food-item top-[15%] right-[12%] w-28 h-28">
+          <img src="/src/images/fish.jpeg" alt="" />
+        </div>
+        <div className="floating-food-item bottom-[10%] left-[8%] w-32 h-32">
+          <img src="/src/images/meal.jpeg" alt="" />
+        </div>
+        <div className="floating-food-item bottom-[15%] right-[15%] w-26 h-26">
+          <img src="/src/images/meals.jpeg" alt="" />
+        </div>
+        
+        <div className="container-custom text-center relative z-10">
           <h1 className="font-heading text-4xl md:text-5xl font-bold text-cream-light mb-4">
             Our Story
           </h1>
@@ -45,8 +59,24 @@ const About = () => {
       {/* Story Section */}
       <section className="section-padding">
         <div className="container-custom">
-          <div className="max-w-3xl mx-auto">
-            <div className="prose prose-lg">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center max-w-6xl mx-auto">
+            {/* Image */}
+            <div className="relative group order-2 md:order-1">
+              <div className="relative overflow-hidden rounded-2xl shadow-xl">
+                <img 
+                  src="/src/images/About Us.jpeg" 
+                  alt="Maajabu Restaurant" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+              {/* Decorative element */}
+              <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/20 rounded-full blur-2xl -z-10" />
+              <div className="absolute -top-4 -left-4 w-24 h-24 bg-accent/20 rounded-full blur-2xl -z-10" />
+            </div>
+            
+            {/* Text content */}
+            <div className="prose prose-lg order-1 md:order-2">
               <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-6">
                 Welcome to Maajabu Restaurant
               </h2>

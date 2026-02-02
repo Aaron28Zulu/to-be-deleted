@@ -44,7 +44,7 @@ const CTASection = () => {
           <Button
             size="lg"
             variant="outline"
-            className="btn-outline-light text-base px-8 h-12 gap-2"
+            className="text-base px-8 h-12 gap-2"
             asChild
           >
             <a href={`tel:${PHONE_NUMBER}`}>

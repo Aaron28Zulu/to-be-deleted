@@ -15,8 +15,28 @@ const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
       {/* Background with gradient overlay */}
-      <div className="absolute inset-0 hero-gradient" />
+      <div className="absolute inset-0 hero-gradient-animated" />
       <div className="absolute inset-0 overlay-gradient" />
+
+      {/* Floating food items */}
+      <div className="floating-food-item top-[10%] left-[5%] w-32 h-32">
+        <img src="/src/images/chicken dish.jpeg" alt="" />
+      </div>
+      <div className="floating-food-item top-[60%] left-[15%] w-40 h-40">
+        <img src="/src/images/fish.jpeg" alt="" />
+      </div>
+      <div className="floating-food-item top-[20%] right-[8%] w-36 h-36">
+        <img src="/src/images/meal.jpeg" alt="" />
+      </div>
+      <div className="floating-food-item bottom-[15%] right-[20%] w-44 h-44">
+        <img src="/src/images/meals.jpeg" alt="" />
+      </div>
+      <div className="floating-food-item top-[45%] right-[5%] w-28 h-28">
+        <img src="/src/images/WhatsApp Image 2026-01-28 at 7.01.30 AM.jpeg" alt="" />
+      </div>
+      <div className="floating-food-item bottom-[40%] left-[8%] w-38 h-38">
+        <img src="/src/images/WhatsApp Image 2026-01-28 at 7.01.35 AM.jpeg" alt="" />
+      </div>
 
       {/* Decorative elements */}
       <div className="absolute top-20 left-10 w-32 h-32 bg-accent/20 rounded-full blur-3xl" />
@@ -54,7 +74,7 @@ const Hero = () => {
             <Button
               size="lg"
               variant="outline"
-              className="btn-outline-light text-base px-8 h-12 gap-2"
+              className="btn-outline-dark text-base px-8 h-12 gap-2"
               onClick={handleWhatsAppClick}
             >
               <MessageCircle className="h-4 w-4" />

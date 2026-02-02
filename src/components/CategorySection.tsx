@@ -7,6 +7,7 @@ interface FeatureCard {
   buttonText: string;
   link: string;
   bgColor: string;
+  image: string;
 }
 
 const featureCards: FeatureCard[] = [
@@ -16,6 +17,7 @@ const featureCards: FeatureCard[] = [
     buttonText: "Traditional",
     link: "/menu?category=traditional",
     bgColor: "from-primary/90 to-primary",
+    image: "/src/images/meals.jpeg",
   },
   {
     id: "grills",
@@ -23,6 +25,7 @@ const featureCards: FeatureCard[] = [
     buttonText: "Grills & BBQ",
     link: "/menu?category=grills",
     bgColor: "from-secondary/90 to-secondary",
+    image: "/src/images/meal.jpeg",
   },
   {
     id: "specials",
@@ -30,12 +33,13 @@ const featureCards: FeatureCard[] = [
     buttonText: "Specials",
     link: "/menu?category=specials",
     bgColor: "from-accent/90 to-accent",
+    image: "/src/images/clean look.jpeg",
   },
 ];
 
-const quickLinks: { id: string; title: string; link: string }[] = [
-  { id: "chicken", title: "Chicken Dishes", link: "/menu?category=chicken" },
-  { id: "fish", title: "Fish & Seafood", link: "/menu?category=fish" },
+const quickLinks: { id: string; title: string; link: string; image: string }[] = [
+  { id: "chicken", title: "Chicken Dishes", link: "/menu?category=chicken", image: "/src/images/image.jpeg" },
+  { id: "fish", title: "Fish & Seafood", link: "/menu?category=fish", image: "/src/images/WhatsApp Image 2026-01-28 at 7.01.28 AM.jpeg" },
 ];
 
 const CategorySection = () => {
@@ -51,17 +55,23 @@ const CategorySection = () => {
               className="group relative aspect-[4/3] rounded-xl overflow-hidden animate-fade-up"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              {/* Background gradient */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${card.bgColor}`} />
+              {/* Background image */}
+              <div className="absolute inset-0 overflow-hidden">
+                <img 
+                  src={card.image} 
+                  alt={card.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+              </div>
+              
+              {/* Gradient overlay */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${card.bgColor} opacity-70 group-hover:opacity-50 transition-opacity duration-300`} />
               
               {/* Decorative pattern */}
               <div className="absolute inset-0 opacity-10">
                 <div className="absolute top-4 right-4 w-24 h-24 border-2 border-current rounded-full" />
                 <div className="absolute bottom-4 left-4 w-16 h-16 border-2 border-current rounded-full" />
               </div>
-              
-              {/* Dark overlay on hover */}
-              <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-300" />
               
               {/* Content */}
               <div className="relative h-full flex flex-col items-center justify-center text-center p-6">
@@ -88,14 +98,20 @@ const CategorySection = () => {
               className="group relative aspect-[2/1] rounded-xl overflow-hidden animate-fade-up"
               style={{ animationDelay: `${(index + 3) * 100}ms` }}
             >
-              {/* Background with gradient */}
-              <div className="absolute inset-0 bg-gradient-to-r from-secondary via-secondary/95 to-secondary/90" />
+              {/* Background image */}
+              <div className="absolute inset-0 overflow-hidden">
+                <img 
+                  src={link.image} 
+                  alt={link.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+              </div>
+              
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-secondary/70 via-secondary/60 to-secondary/70 group-hover:from-secondary/50 group-hover:via-secondary/40 group-hover:to-secondary/50 transition-all duration-300" />
               
               {/* Decorative elements */}
-              <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-primary/20" />
-              
-              {/* Dark overlay on hover */}
-              <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-300" />
+              <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-primary/10" />
               
               {/* Content */}
               <div className="relative h-full flex flex-col items-center justify-center text-center p-6">
